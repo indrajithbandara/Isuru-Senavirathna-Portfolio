@@ -53,7 +53,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   transform:scaleX(0);transform-origin:0 50%}
 
 /* Header — sticky menu bar */
-.site-head{position:sticky;top:0;z-index:110;display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+.site-head{position:sticky;top:0;z-index:110;display:flex;align-items:center;gap:24px;flex-wrap:nowrap;
   padding:18px max(var(--pad),calc((100% - var(--max))/2 + var(--pad)));
   background:color-mix(in srgb,var(--bg) 88%,transparent);
   backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);
@@ -67,7 +67,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   box-shadow:inset 0 0 0 1px rgba(212,183,125,.45);transition:width .3s var(--ease),height .3s var(--ease)}
 .site-head.scrolled .monogram{width:40px;height:40px;border-radius:12px}
 .brand small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-top:3px}
-.site-head nav{display:flex;gap:28px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.site-head nav{display:flex;gap:28px;margin-left:auto;flex-wrap:nowrap;white-space:nowrap;justify-content:flex-end;align-items:center}
 .site-head nav a{position:relative;color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:13.5px;font-weight:500;letter-spacing:.02em;
   padding:10px 2px;border-radius:0;min-height:44px;display:inline-flex;align-items:center;
   transition:color .2s var(--ease),background .2s var(--ease)}
@@ -212,6 +212,10 @@ main{display:block;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .badge-head h3{font-size:clamp(28px,3.4vw,40px);margin-top:10px}
 .badge-head .eyebrow{color:var(--gold)}
 .badge-head p:last-child{color:var(--dark-muted);max-width:62ch}
+.badge-groups{display:grid;grid-template-columns:1fr 1fr;gap:30px 44px;margin-top:36px}
+.badge-groups h4{margin:0 0 4px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.badge-groups .chips{margin-top:14px}
+.badge-groups .chips li{border-color:#3a3a3a;background:var(--dark-surface);color:var(--dark-ink);font-size:13px;padding:7px 13px}
 .badge-showcase{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:38px}
 .badge-showcase li{background:var(--dark-surface);border:1px solid #333;border-radius:20px;padding:20px 14px 18px;text-align:center;transition:transform .35s var(--ease),border-color .35s var(--ease)}
 .badge-showcase li:hover{transform:translateY(-5px);border-color:var(--gold)}
@@ -225,7 +229,7 @@ main{display:block;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .bm-ribbon{fill:#876638;stroke:var(--gold);stroke-width:2;stroke-linejoin:round}
 .badge-art-note{margin-top:16px;color:var(--dark-muted);font-size:13.5px}
 @media (max-width:980px){.badge-showcase{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:760px){.badge-head{grid-template-columns:1fr}}
+@media (max-width:760px){.badge-head,.badge-groups{grid-template-columns:1fr}}
 @media (max-width:520px){.badge-showcase{grid-template-columns:repeat(2,1fr);gap:12px}.badge-showcase svg{width:80px}}
 @media (prefers-reduced-motion:reduce){.badge-showcase li{transition:none}.badge-showcase li:hover{transform:none}}
 .section-cta{margin-top:32px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
@@ -311,7 +315,7 @@ main{display:block;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
   .grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:860px){
-  .site-head{gap:14px;padding-top:14px;padding-bottom:14px}
+  .site-head{flex-wrap:wrap;gap:14px;padding-top:14px;padding-bottom:14px}
   .js #menuBtn{display:grid;margin-left:auto}
   /* Dropdown — flat full-width panel like indrajithbandara.is-a.dev (palette preserved) */
   .site-head nav{order:3;flex-basis:100%;flex-direction:column;align-items:flex-start;
@@ -594,6 +598,7 @@ main{counter-reset:secnum}
   .timeline li::before{content:"";position:absolute;left:-32px;top:34px;width:11px;height:11px;
     border-radius:50%;background:var(--bg);border:2.5px solid var(--accent)}
   .grid.projects article{padding:24px 20px}
+  .badge-groups{gap:24px}
   .cta{border-radius:26px}
   .foot-name{font-size:38px}
   #toTop{bottom:104px;right:16px}
@@ -815,4 +820,54 @@ body::before{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;op
 @media (prefers-reduced-motion:reduce){
   .loop-packet{display:none}
   .loop-nodes li{transition:none}
+}
+
+/* Audit + design fixes 2027-01-02 (palette and identity unchanged) */
+/* Mid-width header compaction so brand + nav + theme stay on one row */
+@media(min-width:861px) and (max-width:1180px){
+  .site-head{gap:16px}
+  .brand{font-size:18px;gap:11px}
+  .monogram{width:42px;height:42px}
+  .site-head nav{gap:18px}
+  .site-head nav a{font-size:13px}
+}
+@media(min-width:861px) and (max-width:960px){
+  .brand small{display:none}
+  .site-head nav{gap:14px}
+}
+/* Consistent vertical rhythm: stats -> marquee -> first section */
+.stats{margin-bottom:28px}
+.marquee{margin:0 0 clamp(64px,8vw,92px)}
+@media(max-width:640px){.stats{margin-bottom:22px}.marquee{margin:0 0 56px}}
+/* Project links are actions, not decoration: full strength, clear affordance */
+.grid.projects article .links{opacity:1;transform:none}
+.links a{border-bottom:1px solid color-mix(in srgb,var(--accent) 45%,transparent);padding-bottom:2px}
+.links a:hover{border-bottom-color:var(--accent)}
+.concept span{font-size:11.5px}
+/* Contact subject chips are real buttons now */
+.intentions button{font:inherit;font-size:13.5px;font-weight:650;color:var(--ink-2);
+  background:var(--surface);border:1px solid var(--border);border-radius:999px;
+  padding:9px 16px;min-height:42px;cursor:pointer;
+  transition:border-color .2s var(--ease),color .2s var(--ease),background .2s var(--ease),transform .2s var(--ease)}
+.intentions li{border:0;background:transparent;padding:0}
+@media(hover:hover){.intentions button:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}}
+.intentions button.picked{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+/* Touch targets: footer links reach 44px */
+.foot-col a{min-height:44px;padding:10px 0}
+/* Timeline date column was mostly empty space */
+.timeline li{grid-template-columns:180px 1fr}
+@media(max-width:860px){.timeline li{grid-template-columns:1fr}}
+/* Footer giant name: less horizontal clipping at mid widths */
+.foot-giant{font-size:clamp(52px,8.2vw,118px)}
+/* Anchor offset matches the slimmer mobile header */
+@media(max-width:860px){html{scroll-padding-top:78px}}
+/* Swipe rows: smooth momentum + snap padding so cards do not hug the edge */
+@media(max-width:640px){
+  .stats,#expertise .grid{-webkit-overflow-scrolling:touch;scroll-padding-left:16px}
+}
+/* Print: never print invisible reveal sections */
+@media print{
+  .reveal{opacity:1!important;transform:none!important;filter:none!important}
+  .mobile-dock,.intentions{display:none!important}
+  .foot-giant{font-size:54px}
 }

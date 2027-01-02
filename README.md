@@ -1,6 +1,6 @@
 # Isuru Senavirathna — Professional Portfolio
 
-Personal portfolio of **Isuru Senavirathna** (Diyathalawa, Sri Lanka) — CISCO Instructor at the Vocational Training Authority, Narahenpita, and Core Founder of Cyber Craft Digital Academy.
+Personal portfolio of **Isuru Senavirathna** (Diyathalawa, Sri Lanka) — Cisco Instructor at the Vocational Training Authority, Narahenpita, and Core Founder of Cyber Craft.
 
 **Live site:** https://isurusenavirathne.github.io/Isuru-Senavirathna-Portfolio/
 
@@ -22,7 +22,7 @@ Lightweight static site — semantic HTML, CSS and vanilla JavaScript. No framew
 ├── sitemap.xml                 # Public sitemap
 ├── assets/
 │   ├── icons/favicon.svg       # IS monogram favicon
-│   └── social-preview.svg      # 1200×630 social preview artwork
+│   └── social-preview.svg      # 1200×630 social preview artwork (PNG version pending upload — see PR notes)
 ├── css/style.css               # Design system (single source of styles)
 └── js/main.js                  # Theme, navigation, contact form (single source)
 ```
@@ -43,8 +43,8 @@ Hosted on GitHub Pages from this repository. Asset paths are relative, so the si
 
 ## Content note
 
-CISCO CCNA/CCNP entries are academic certificates, not active Cisco professional certifications. Project visuals labelled "conceptual illustration" are diagrams, not product screenshots.
+Cisco CCNA/CCNP entries are academic certificates, not active Cisco professional certifications. Project visuals labelled "conceptual illustration" are diagrams, not product screenshots.
 
 ## License
 
-Copyright © 2026 Isuru Senavirathna. All rights reserved — see `LICENSE`.
+Copyright © 2027 Isuru Senavirathna. All rights reserved — see `LICENSE`.

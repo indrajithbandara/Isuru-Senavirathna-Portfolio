@@ -1,4 +1,5 @@
 (()=>{'use strict';
+document.documentElement.classList.add('main-ready');
 const r=document.documentElement,mq=matchMedia('(prefers-reduced-motion: reduce)');let reduce=mq.matches;
 /* Theme */
 const tb=document.getElementById('themeBtn');
@@ -114,6 +115,16 @@ if(cf){const st=document.getElementById('formStatus');
       ta.select();try{done=document.execCommand('copy')}catch(e){}ta.remove()}
     st.textContent=done?'Message copied — paste it anywhere to send.'
       :'Copy failed in this browser; use Send via Email instead.'})}
+
+/* Contact subject chips — set the select, highlight the chip, focus message */
+const chips=[...document.querySelectorAll('.intentions button[data-subject]')];
+if(chips.length&&cf){const sel=document.getElementById('f-subject'),msg=document.getElementById('f-message');
+  chips.forEach(chip=>chip.addEventListener('click',()=>{
+    if(sel){sel.value=chip.dataset.subject;sel.dispatchEvent(new Event('input',{bubbles:true}))}
+    chips.forEach(c=>c.classList.toggle('picked',c===chip));
+    if(msg)msg.focus({preventScroll:false})}));
+  if(sel)sel.addEventListener('change',()=>
+    chips.forEach(c=>c.classList.toggle('picked',c.dataset.subject===sel.value)))}
 
 /* Loader — hide on load, with a hard cap so it never blocks the page */
 const loader=document.getElementById('loader');
